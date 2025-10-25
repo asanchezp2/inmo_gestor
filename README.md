@@ -180,6 +180,30 @@ curl -X POST http://localhost:5000/api/advisors \
   }'
 ```
 
+## 🧪 Running Tests
+
+### ✅ Option 1: Visual Studio
+1. Open the solution in **Visual Studio 2022**.
+2. Set the startup project to `RealEstateAPI`.
+3. Build the solution (`Ctrl+Shift+B`).
+4. Open **Test Explorer** (`Test > Test Explorer`).
+5. Click **Run All Tests**.
+6. Verify all tests pass (unit and integration tests).
+
+### ✅ Option 2: Command Line
+1. Navigate to the solution root folder.
+2. Run tests for unit and integration projects:
+```bash
+dotnet test RealEstateAPI.Tests
+dotnet test RealEstateAPI.IntegrationTests
+```
+
+### ✅ Option 3: Docker
+1. Build and run the tests:
+```bash
+docker-compose -f .\docker-compose.yml up --build
+```
+
 ## 📄 License
 
 This project is for demonstration purposes (PSU-IA-DEV-ACT01).

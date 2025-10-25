@@ -1,5 +1,4 @@
 version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -35,7 +34,18 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    restart: on-failure
+    networks:
+      - realestate-network
+
+  tests:
+    build:
+      context: ./RealEstateAPI
+      dockerfile: Dockerfile
+    container_name: realestate-tests
+    command: ["dotnet", "test", "--logger:trx"]
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
       - realestate-network
 
